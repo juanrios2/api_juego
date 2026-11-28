@@ -1,5 +1,7 @@
 import express from "express";
 import cors from "cors";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import rutasUsuarios from "./rutas/usuarios.js";
 import rutasPersonajes from "./rutas/personajes.js";
 import rutasPartidas from "./rutas/partidas.js";
@@ -10,11 +12,7 @@ const PUERTO = 4000;
 
 app.use(cors()); // permite que otras páginas consulten esta API
 app.use(express.json()); // permite leer el cuerpo JSON de las peticiones
-
-// Ruta de prueba para comprobar que el servidor funciona
-app.get("/", (req, res) => {
-  res.json({ mensaje: "API del videojuego por turnos funcionando" });
-});
+app.use(express.static(path.join(path.dirname(fileURLToPath(import.meta.url)), "public"))); // sirve la página web
 
 // Rutas de la API
 app.use("/api", rutasUsuarios);

@@ -1,8 +1,8 @@
-# API REST de un videojuego por turnos 
+# API REST de videojuego por turnos
 
-API REST para un videojuego de combate por turnos, hecha con Node.js y Express. Permite registrar jugadores, crear personajes, organizar partidas entre dos jugadores o contra el sistema y jugar el combate turno por turno.
+API REST para un videojuego de combate por turnos, hecha con Node.js y Express. Permite registrar jugadores, crear personajes, organizar partidas entre dos jugadores (o contra el sistema) y jugar el combate turno por turno. Incluye una interfaz web sencilla para usarla desde el navegador.
 
-**Autor:** Juan Ríos — [Desarrollo Web / Universidad de la costa cuc]
+**Autor:** Juan Ríos — Desarrollo Web, Universidad de la Costa (CUC)
 
 ## Tecnologías
 
@@ -10,25 +10,31 @@ API REST para un videojuego de combate por turnos, hecha con Node.js y Express. 
 - `cors` para permitir peticiones desde otras páginas
 - Almacenamiento **en memoria** (arreglos): no usa base de datos, así que al reiniciar el servidor los datos se borran
 - Contraseñas con hash (`scrypt` de `crypto`) y sesiones con token
+- Interfaz web con HTML, CSS y JavaScript puro (sin librerías)
 
 ## Cómo ejecutarla
 
 ```bash
+git clone https://github.com/juanrios2/api_juego.git
+cd api_juego
 npm install
 npm start
 ```
 
 El servidor queda en `http://localhost:4000`. También existe `npm run dev`, que reinicia el servidor al guardar cambios.
 
+Al arrancar, abre `http://localhost:4000` en el navegador para usar la interfaz web (registro, personajes, partidas y combate). La API sigue disponible en `/api`.
+
 ## Estructura
 
 ```
-app_api/
+api_juego/
 ├── server.js          # arranque y rutas
 ├── almacen.js         # datos en memoria
 ├── logica/            # reglas del juego (claves, personajes, partidas, combate)
 ├── middlewares/       # autenticación
-└── rutas/             # endpoints (usuarios, personajes, partidas, combate)
+├── rutas/             # endpoints (usuarios, personajes, partidas, combate)
+└── public/            # interfaz web (index.html, styles.css, app.js)
 ```
 
 ## Autenticación
@@ -66,6 +72,9 @@ Authorization: Bearer <token>
 ```json
 // POST /api/register
 { "nombre": "Juan", "correo": "juan@correo.com", "clave": "123456" }
+
+// POST /api/login
+{ "correo": "juan@correo.com", "clave": "123456" }
 
 // POST /api/characters
 { "nombre": "Thorin", "clase": "guerrero", "nivel": 1 }
@@ -105,6 +114,7 @@ Clases: `guerrero`, `mago` y `arquero`. Los atributos base cambian según la cla
 - Un personaje con vida 0 está derrotado: el servidor declara al ganador y actualiza las estadísticas.
 - Contra el sistema, un enemigo controlado por el servidor responde automáticamente.
 - Un personaje no puede estar en dos partidas activas a la vez.
+- La partida guarda una copia de los atributos al empezar, así que editar un personaje no afecta partidas en curso.
 
 ## Códigos de respuesta
 
@@ -113,4 +123,4 @@ Clases: `guerrero`, `mago` y `arquero`. Los atributos base cambian según la cla
 ## Notas
 
 - Al no usar base de datos, reiniciar el servidor borra usuarios, personajes y partidas.
-- Probé cada endpoint desde PowerShell."
+- La interfaz web es opcional usa la misma API y consulta el servidor cada 2 segundos para mostrar las jugadas del rival.
